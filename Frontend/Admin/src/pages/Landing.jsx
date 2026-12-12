@@ -7,7 +7,7 @@ import {
   PenTool, Clock, Award
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import AshokaChakra from '../components/AshokaChakra';
+import BrandLogo from '../components/BrandLogo';
 
 const MotionDiv = motion.div;
 
@@ -269,9 +269,7 @@ export default function Landing() {
       <header className="sticky top-[4px] z-40 tiranga-glass border-b border-[#1B2440]/10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <a href="#top" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFFAF1] border border-[#1B2440]/15 shadow-xs flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
-              <AshokaChakra size={24} color="#1B2440" />
-            </div>
+            <BrandLogo className="group-hover:scale-105 transition-transform duration-300" />
             <div className="leading-none">
               <span className="font-editorial font-black text-xl tracking-tight text-[#1B2440]">
                 Bharath Vibes
@@ -824,9 +822,12 @@ export default function Landing() {
 
       <footer className="border-t border-[#1B2440]/10 bg-[#FFFAF1]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5B627A]">
-          <p className="font-semibold">
-            © {new Date().getFullYear()} <span className="font-editorial font-bold text-[#1B2440]">Bharath Vibes</span> — Kinetic Editorial Learning Platform
-          </p>
+          <div className="flex items-center gap-3">
+            <BrandLogo />
+            <p className="font-semibold">
+              © {new Date().getFullYear()} <span className="font-editorial font-bold text-[#1B2440]">Bharath Vibes</span> — Kinetic Editorial Learning Platform
+            </p>
+          </div>
           <p className="font-hand text-base text-[#3F8F5E]">
             Plan 20 min · Teach clearly · Prove with calm focus
           </p>

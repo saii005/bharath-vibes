@@ -3,7 +3,7 @@ import { Outlet, NavLink } from 'react-router-dom';
 import { LayoutDashboard, LogOut, ShieldCheck, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import AvatarBadge from '../components/AvatarBadge';
-import AshokaChakra from '../components/AshokaChakra';
+import BrandLogo from '../components/BrandLogo';
 import TwoFactorModal from '../components/TwoFactorModal';
 
 export default function AdminLayout() {
@@ -17,9 +17,7 @@ export default function AdminLayout() {
       <header className="sticky top-[4px] z-40 tiranga-glass border-b border-[#1B2440]/10">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFFAF1] border border-[#E8946F]/60 shadow-xs flex items-center justify-center">
-              <AshokaChakra size={24} color="#1B2440" />
-            </div>
+            <BrandLogo />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-editorial font-black text-lg tracking-tight text-[#1B2440]">

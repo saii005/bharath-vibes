@@ -7,7 +7,7 @@ import { connectSocket } from '../api/socketClient';
 import { TEACHER_NAV } from '../constants/navConfig';
 import SharedNav from '../components/SharedNav';
 import AvatarBadge from '../components/AvatarBadge';
-import AshokaChakra from '../components/AshokaChakra';
+import BrandLogo from '../components/BrandLogo';
 import TwoFactorModal from '../components/TwoFactorModal';
 
 export default function TeacherLayout() {
@@ -99,12 +99,10 @@ export default function TeacherLayout() {
         <aside className="w-68 shrink-0 tiranga-hero-bg text-[#FBF4E8] border-r border-[#1B2440]/20 flex flex-col justify-between relative z-20">
           <div>
             {/* Brand header */}
-            <div className="flex items-center gap-3 px-6 py-5 border-b border-white/12">
-              <div className="grid place-items-center w-10 h-10 rounded-2xl bg-[#FFFAF1] border border-[#E8946F] shadow-sm">
-                <AshokaChakra size={24} color="#1B2440" />
-              </div>
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-white/12">
+              <BrandLogo />
               <div>
-                <p className="font-editorial font-black text-white text-base tracking-tight flex items-center gap-1.5">
+                <p className="font-editorial font-black text-white text-sm tracking-tight flex items-center gap-1.5">
                   Bharath Vibes
                 </p>
                 <p className="font-hand text-sm text-[#F6B89A] font-semibold flex items-center gap-1 -mt-0.5">

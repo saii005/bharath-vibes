@@ -7,6 +7,7 @@ import {
   Lock, Mail, User, ShieldCheck
 } from 'lucide-react';
 import AshokaChakra from '../components/AshokaChakra';
+import BrandLogo from '../components/BrandLogo';
 
 const MotionDiv = motion.div;
 
@@ -115,15 +116,10 @@ export default function Login() {
             <AshokaChakra size={320} color="#FBF4E8" />
           </div>
 
-          <div className="relative z-10 flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#FFFAF1] flex items-center justify-center shadow-md border border-[#E8946F]">
-              <AshokaChakra size={26} color="#1B2440" />
-            </div>
+          <div className="relative z-10 flex flex-col items-start gap-3">
+            <BrandLogo variant="showcase" />
             <div>
-              <span className="font-editorial text-xl font-black text-white tracking-tight flex items-center gap-2">
-                Bharath Vibes
-              </span>
-              <p className="font-hand text-base text-[#F6B89A] -mt-0.5">
+              <p className="font-hand text-lg text-[#F6B89A]">
                 Learn it. Teach it. Own it.
               </p>
             </div>

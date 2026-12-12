@@ -6,7 +6,7 @@ import { KID_NAV } from '../constants/navConfig';
 import { useAuth } from '../context/AuthContext';
 import axiosClient, { uploadMediaFile } from '../api/axiosClient';
 import AvatarBadge from '../components/AvatarBadge';
-import AshokaChakra from '../components/AshokaChakra';
+import BrandLogo from '../components/BrandLogo';
 
 const MotionDiv = motion.div;
 
@@ -131,9 +131,9 @@ export default function KidsLayout() {
               onChange={handleAvatarUpload}
               className="hidden"
             />
+            <BrandLogo className="hidden sm:inline-flex" />
             <div>
               <div className="flex items-center gap-2">
-                <AshokaChakra size={16} color="#1B2440" />
                 <span className="font-hand text-base font-bold text-[#3F8F5E]">
                   Bharath Vibes Student Studio
                 </span>

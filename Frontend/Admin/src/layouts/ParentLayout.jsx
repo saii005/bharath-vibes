@@ -5,7 +5,7 @@ import { PARENT_NAV } from '../constants/navConfig';
 import { useAuth } from '../context/AuthContext';
 import axiosClient from '../api/axiosClient';
 import AvatarBadge from '../components/AvatarBadge';
-import AshokaChakra from '../components/AshokaChakra';
+import BrandLogo from '../components/BrandLogo';
 import TwoFactorModal from '../components/TwoFactorModal';
 
 export default function ParentLayout() {
@@ -96,9 +96,7 @@ export default function ParentLayout() {
       <header className="sticky top-[4px] z-30 tiranga-glass border-b border-[#1B2440]/10">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#FFFAF1] border border-[#E8946F]/60 flex items-center justify-center shadow-xs">
-              <AshokaChakra size={26} color="#1B2440" />
-            </div>
+            <BrandLogo />
             <div>
               <p className="font-hand text-base font-bold text-[#3F8F5E] flex items-center gap-1 leading-none">
                 <Shield size={12} /> Bharath Vibes Family Hub

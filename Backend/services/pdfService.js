@@ -1,4 +1,18 @@
+const fs = require('fs');
+const path = require('path');
 const { PDFDocument, StandardFonts, rgb } = require('pdf-lib');
+
+const LOGO_PATH = path.join(__dirname, '..', 'assets', 'bharath-vibes-logo.jpg');
+
+async function embedBrandLogo(pdfDoc) {
+  try {
+    if (!fs.existsSync(LOGO_PATH)) return null;
+    const bytes = fs.readFileSync(LOGO_PATH);
+    return await pdfDoc.embedJpg(bytes);
+  } catch {
+    return null;
+  }
+}
 
 const SAFFRON = rgb(1, 0.6, 0.2);
 const WHITE = rgb(1, 1, 1);
@@ -35,6 +49,7 @@ async function generateCompletionCertificatePdf({
 
   const isMastery = totalLessons > 0 && completedLessons >= totalLessons;
   const heading = isMastery ? 'CERTIFICATE OF COMPLETION' : 'CERTIFICATE OF ACHIEVEMENT';
+  const brandLogo = await embedBrandLogo(pdfDoc);
 
   // Background & Border
   page.drawRectangle({ x: 0, y: 0, width: 792, height: 560, color: rgb(0.995, 0.99, 0.98) });
@@ -59,6 +74,10 @@ async function generateCompletionCertificatePdf({
   });
 
   // Brand + Heading
+  if (brandLogo) {
+    const dims = brandLogo.scale(0.11);
+    page.drawImage(brandLogo, { x: 605, y: 432, width: dims.width, height: dims.height });
+  }
   page.drawText('BHARATH VIBES ACADEMY', { x: 64, y: 472, size: 13, font: fontBold, color: GREEN });
   page.drawText(heading, { x: 64, y: 424, size: 30, font: fontBold, color: NAVY });
   page.drawLine({ start: { x: 64, y: 410 }, end: { x: 430, y: 410 }, thickness: 3, color: SAFFRON });
@@ -111,6 +130,11 @@ async function generateGradebookReportPdf({ studentName, parentName, grades, avg
   drawTirangaBand(page, 828, 14, 595);
   drawTirangaBand(page, 0, 10, 595);
 
+  const reportLogo = await embedBrandLogo(pdfDoc);
+  if (reportLogo) {
+    const dims = reportLogo.scale(0.085);
+    page.drawImage(reportLogo, { x: 460, y: 758, width: dims.width, height: dims.height });
+  }
   page.drawText('Bharath Vibes LMS', { x: 40, y: 785, size: 22, font: fontBold, color: NAVY });
   page.drawText('Official Academic Gradebook Report Card', { x: 40, y: 765, size: 12, font: fontRegular, color: SLATE });
 
