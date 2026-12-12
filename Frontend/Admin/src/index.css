@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #FBF4E8;
+  --paper: #FFFAF1;
+  --paper-alt: #F4EAD8;
+  --navy: #1B2440;
+  --night: #141A30;
+  --peach: #F6B89A;
+  --peach-deep: #E8946F;
+  --green: #3F8F5E;
+  --green-ink: #2F6F48;
+  --gold: #D9A93A;
+  --ink-soft: #5B627A;
+  --line: rgba(27, 36, 64, 0.1);
+  --shadow-editorial: 0 18px 50px -18px rgba(27, 36, 64, 0.24);
+  --shadow-soft: 0 8px 26px -10px rgba(27, 36, 64, 0.12);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--navy);
+  }
+  h1, h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+  #root {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* ── Editorial Typography Helpers ────────────────────────────────────────────── */
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+/* ── Unified Warm Editorial & Kinetic Ink Theme (Applied App-Wide) ───────────── */
+.tiranga-bg {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse 75% 50% at 8% 0%, rgba(232, 148, 111, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 92% 95%, rgba(63, 143, 94, 0.15) 0%, transparent 62%),
+    radial-gradient(rgba(27, 36, 64, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+.paper-grid-bg {
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(27, 36, 64, 0.095) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.tiranga-hero-bg {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 15%, rgba(232, 148, 111, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 55% at 88% 85%, rgba(63, 143, 94, 0.2) 0%, transparent 60%),
+    radial-gradient(rgba(251, 244, 232, 0.07) 1px, transparent 1px),
+    linear-gradient(155deg, #141A30 0%, #1B2440 55%, #162238 100%);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+}
+
+.tiranga-navy-panel {
+  background: linear-gradient(145deg, #141A30 0%, #1B2440 70%, #21304C 100%);
+}
+
+.tiranga-ribbon {
+  height: 4px;
+  background: linear-gradient(90deg, #E8946F 0%, #F6B89A 32%, #FBF4E8 50%, #3F8F5E 72%, #2F6F48 100%);
+  background-size: 200% 100%;
+  animation: ribbonFlow 8s ease-in-out infinite;
+}
+
+.tiranga-glass {
+  background: rgba(251, 244, 232, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: var(--line);
+  box-shadow: 0 10px 30px -15px rgba(27, 36, 64, 0.14);
+}
+
+.tiranga-card,
+.paper-card {
+  background: var(--paper);
+  border: 1px solid rgba(27, 36, 64, 0.1);
+  box-shadow: var(--shadow-soft);
+}
+
+.editorial-card {
+  background: var(--paper);
+  border: 1px solid rgba(27, 36, 64, 0.12);
+  border-radius: 24px;
+  box-shadow: var(--shadow-editorial);
+}
+
+.text-tiranga,
+.tiranga-text {
+  background: linear-gradient(95deg, #E8946F 0%, #1B2440 48%, #2F6F48 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: ribbonFlow 9s ease-in-out infinite;
+}
+
+.text-tiranga-light {
+  background: linear-gradient(95deg, #F6B89A 0%, #FBF4E8 50%, #74C69D 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: ribbonFlow 9s ease-in-out infinite;
+}
+
+.hand-underline {
+  position: relative;
+  display: inline-block;
+}
+.hand-underline::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -4px;
+  height: 7px;
+  background: linear-gradient(90deg, rgba(232, 148, 111, 0.55), rgba(217, 169, 58, 0.45));
+  border-radius: 999px;
+  transform: rotate(-0.8deg);
+  z-index: -1;
+}
+
+.glow-saffron {
+  box-shadow: 0 12px 30px -10px rgba(232, 148, 111, 0.42);
+}
+
+.glow-green {
+  box-shadow: 0 12px 30px -10px rgba(63, 143, 94, 0.36);
+}
+
+.glow-navy {
+  box-shadow: 0 14px 34px -12px rgba(27, 36, 64, 0.34);
+}
+
+.card-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px -18px rgba(27, 36, 64, 0.2);
+}
+
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.chakra-spin {
+  animation: chakraSpin 28s linear infinite;
+}
+
+.chakra-spin-fast {
+  animation: chakraSpin 3s linear infinite;
+}
+
+@keyframes ribbonFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes chakraSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(27, 36, 64, 0.22);
+  border-radius: 9999px;
+}
